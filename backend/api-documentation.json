@@ -1,0 +1,220 @@
+{
+  "apis": {
+    "auth": {
+      "register": {
+        "endpoint": "/api/auth/register",
+        "method": "POST",
+        "description": "Register a new user",
+        "request": {
+          "body": {
+            "name": "John Doe",
+            "email": "john@example.com",
+            "password": "password123"
+          }
+        },
+        "response": {
+          "success": {
+            "status": 201,
+            "body": {
+              "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+              "user": {
+                "_id": "67a8aa77bc6c3bea44f1ad17",
+                "name": "John Doe",
+                "email": "john@example.com"
+              }
+            }
+          },
+          "error": {
+            "status": 400,
+            "body": {
+              "message": "User already exists"
+            }
+          }
+        }
+      },
+      "login": {
+        "endpoint": "/api/auth/login",
+        "method": "POST",
+        "request": {
+          "body": {
+            "email": "john@example.com",
+            "password": "password123"
+          }
+        },
+        "response": {
+          "success": {
+            "status": 200,
+            "body": {
+              "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+              "user": {
+                "_id": "67a8aa77bc6c3bea44f1ad17",
+                "name": "John Doe",
+                "email": "john@example.com"
+              }
+            }
+          }
+        }
+      }
+    },
+    "courses": {
+      "create": {
+        "endpoint": "/api/courses//create",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer [token]"
+        },
+        "request": {
+          "body": {
+            "title": "React Masterclass",
+            "description": "Complete React Course",
+            "price": 99.99,
+            "duration": "60",
+            "category": "Web Development",
+            "image": "course-image.jpg"
+          }
+        },
+        "response": {
+          "success": {
+            "status": 201,
+            "body": {
+              "message": "Course created successfully",
+              "course": {
+                "_id": "67a8aa77bc6c3bea44f1ad17",
+                "title": "React Masterclass",
+                "description": "Complete React Course",
+                "price": 99.99,
+                "duration": "60",
+                "category": "Web Development",
+                "image": "uploads\\1739106935415.png",
+                "createdAt": "2025-02-09T13:15:35.429Z"
+              }
+            }
+          }
+        }
+      },
+      "getAllCourses": {
+        "endpoint": "/api/course",
+        "method": "GET",
+        "response": {
+          "success": {
+            "status": 200,
+            "body": [{
+              "_id": "67a8aa77bc6c3bea44f1ad17",
+              "title": "React Masterclass",
+              "description": "Complete React Course",
+              "price": 99.99,
+              "duration": "60",
+              "category": "Web Development",
+              "image": "uploads\\1739106935415.png"
+            }]
+          }
+        }
+      }
+    },
+    "lectures": {
+      "create": {
+        "endpoint": "/api/lectures/add",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer [token]"
+        },
+        "request": {
+          "body": {
+            "title": "Introduction to React",
+            "description": "React Basics Lecture",
+            "video": "https://example.com/video.mp4",
+            "courseId": "67a8aa77bc6c3bea44f1ad17"
+          }
+        },
+        "response": {
+          "success": {
+            "status": 201,
+            "body": {
+              "message": "Lecture added successfully",
+              "lecture": {
+                "_id": "67a8d0030d49524a75d168e1",
+                "title": "Introduction to React",
+                "description": "React Basics Lecture",
+                "video": "https://example.com/video.mp4",
+                "course": "67a8aa77bc6c3bea44f1ad17"
+              }
+            }
+          }
+        }
+      }
+    },
+    "payments": {
+      "createPaymentIntent": {
+        "endpoint": "/api/payments/create-payment-intent",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer [token]"
+        },
+        "request": {
+          "body": {
+            "courseId": "67a8aa77bc6c3bea44f1ad17"
+          }
+        },
+        "response": {
+          "success": {
+            "status": 200,
+            "body": {
+              "clientSecret": "pi_3NqF5v2eZvKYlo2C1gvKOQGe_secret_0123456789"
+            }
+          }
+        }
+      },
+      "confirmPayment": {
+        "endpoint": "/api/payments/confirm-payment",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer [token]"
+        },
+        "request": {
+          "body": {
+            "paymentIntentId": "pi_3NqF5v2eZvKYlo2C1gvKOQGe",
+            "courseId": "67a8aa77bc6c3bea44f1ad17"
+          }
+        },
+        "response": {
+          "success": {
+            "status": 200,
+            "body": {
+              "message": "Payment successful",
+              "payment": {
+                "_id": "67a8d0030d49524a75d168e2",
+                "user": "67a8aa77bc6c3bea44f1ad18",
+                "course": "67a8aa77bc6c3bea44f1ad17",
+                "amount": 99.99,
+                "stripePaymentId": "pi_3NqF5v2eZvKYlo2C1gvKOQGe",
+                "status": "completed",
+                "createdAt": "2025-02-09T15:55:47.829Z"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errorResponses": {
+    "unauthorized": {
+      "status": 401,
+      "body": {
+        "message": "Not authorized, no token"
+      }
+    },
+    "notFound": {
+      "status": 404,
+      "body": {
+        "message": "Resource not found"
+      }
+    },
+    "serverError": {
+      "status": 500,
+      "body": {
+        "message": "Server error",
+        "error": "Error details here"
+      }
+    }
+  }
+}
